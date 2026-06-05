@@ -1,0 +1,8 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "QtdV_TGlvoMfhcZn60wWS"
+uri = "file://rooh-fixes.zip"
+type = "unspecified"
+title = "ملفات الإصلاح — انقلها إلى مستودعك"
