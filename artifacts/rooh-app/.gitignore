@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+.vite/
+
+# TypeScript build info
+*.tsbuildinfo
+
+# Runtime-generated data (per-device, per-user)
+chats/
+uploads/
+birthday_pro/
+users/
+
+# Runtime Firestore diagnostic data
+local_firestore_fallback/a/aa/diagnostic_checks/
+
+# Debug files
+firebase-env-debug.txt
+*.log
+
+# Environment variables (never commit secrets)
+.env
+.env.local
+.env.*.local
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+.vscode/
+.idea/
