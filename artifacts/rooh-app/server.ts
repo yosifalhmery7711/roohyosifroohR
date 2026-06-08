@@ -2680,10 +2680,12 @@ export const metadata = { type: "${type}", checksum: "${Buffer.from(base64.subst
           addLog('info', `Local applet target Firebase project: ${configData.projectId}`);
           addLog('info', `Target Firestore database instance name: ${dbId}`);
           
-          if (dbId === "(default)") {
-            addLog('warn', `CRITICAL CONFIG WARNING: The database instance name is '(default)'. Under Google Workspace Sandbox terms, this must be customized to 'remixed-firestore-database-id' for persistent storage.`);
+          if (dbId === "remixed-firestore-database-id") {
+            addLog('error', `CRITICAL CONFIG ERROR: firestoreDatabaseId is still set to the placeholder "remixed-firestore-database-id". This causes 404 Firestore errors! Fix: set firestoreDatabaseId to "" (empty string) in firebase-applet-config.json to use the default database.`);
+          } else if (dbId === "(default)" || configData.firestoreDatabaseId === "") {
+            addLog('success', `Database check: firestoreDatabaseId is empty/default — correctly pointing to the (default) Firestore database. ✓`);
           } else {
-            addLog('success', `Database check: Correct schema targeting (${dbId}) confirmed.`);
+            addLog('info', `Database check: Using custom Firestore database instance: "${dbId}".`);
           }
         } catch (cE) {}
       }
@@ -2698,8 +2700,9 @@ export const metadata = { type: "${type}", checksum: "${Buffer.from(base64.subst
   // Vite middleware for development
   if (process.env.NODE_ENV !== "production") {
     const vite = await createViteServer({
-      server: { middlewareMode: true },
+      server: { middlewareMode: true, hmr: false },
       appType: "spa",
+      base: '/',
     });
     app.use(vite.middlewares);
   } else {

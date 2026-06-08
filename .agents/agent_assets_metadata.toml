@@ -6,3 +6,9 @@ id = "QtdV_TGlvoMfhcZn60wWS"
 uri = "file://rooh-fixes.zip"
 type = "unspecified"
 title = "ملفات الإصلاح — انقلها إلى مستودعك"
+
+[[outputs]]
+id = "x97ny0HORdJIpfwxX9Lbe"
+uri = "file://rooh-app-full.zip"
+type = "unspecified"
+title = "تطبيق روح كامل — جاهز للرفع على GitHub/Vercel"
