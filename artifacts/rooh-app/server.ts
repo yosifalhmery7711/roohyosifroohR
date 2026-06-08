@@ -2700,7 +2700,7 @@ export const metadata = { type: "${type}", checksum: "${Buffer.from(base64.subst
   // Vite middleware for development
   if (process.env.NODE_ENV !== "production") {
     const vite = await createViteServer({
-      server: { middlewareMode: true, hmr: false },
+      server: { middlewareMode: true, hmr: false, allowedHosts: true },
       appType: "spa",
       base: '/',
     });

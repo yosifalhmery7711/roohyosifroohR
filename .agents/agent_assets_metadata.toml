@@ -12,3 +12,9 @@ id = "x97ny0HORdJIpfwxX9Lbe"
 uri = "file://rooh-app-full.zip"
 type = "unspecified"
 title = "تطبيق روح كامل — جاهز للرفع على GitHub/Vercel"
+
+[[outputs]]
+id = "z5nl1EQBJ0qhL3SAD_F_a"
+uri = "file://rooh-app-full.tar.gz"
+type = "unspecified"
+title = "حساب روح الذكي — الملف الكامل (محدّث)"
