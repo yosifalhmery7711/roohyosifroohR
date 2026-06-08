@@ -10172,12 +10172,12 @@ export default function App() {
     img.onload = handleImageLoad;
     img.onerror = handleImageLoad;
     
-    const loadTimeout = setTimeout(() => setImageReady(true), 2500);
+    const loadTimeout = setTimeout(() => setImageReady(true), 800);
 
     const timer = setTimeout(() => {
       setIsLanding(false);
       try { sessionStorage.setItem('rouh_splash_shown', 'true'); } catch (e) {}
-    }, 4000); 
+    }, 1800); 
 
     return () => {
       clearTimeout(timer);
