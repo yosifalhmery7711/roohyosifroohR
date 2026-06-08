@@ -18,13 +18,19 @@ localPort = 18197
 run = "pnpm --filter @workspace/rooh-app run dev"
 
 [services.production]
-build = [ "pnpm", "--filter", "@workspace/rooh-app", "run", "build" ]
-publicDir = "artifacts/rooh-app/dist/public"
-serve = "static"
 
-[[services.production.rewrites]]
-from = "/*"
-to = "/index.html"
+[services.production.build]
+args = ["pnpm", "--filter", "@workspace/rooh-app", "run", "build"]
+
+[services.production.run]
+args = ["pnpm", "--filter", "@workspace/rooh-app", "run", "serve:prod"]
+
+[services.production.run.env]
+NODE_ENV = "production"
+PORT = "18197"
+
+[services.production.health.startup]
+path = "/"
 
 [services.env]
 PORT = "18197"

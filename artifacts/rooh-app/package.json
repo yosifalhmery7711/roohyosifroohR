@@ -7,6 +7,7 @@
     "dev": "tsx server.ts",
     "dev:vite": "vite --config vite.config.ts",
     "build": "vite build --config vite.config.ts",
+    "serve:prod": "tsx server.ts",
     "serve": "vite preview --config vite.config.ts --host 0.0.0.0",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
@@ -23,7 +24,8 @@
     "jspdf": "^4.2.1",
     "motion": "^12.40.0",
     "react-dropzone": "^15.0.0",
-    "react-markdown": "^10.1.0"
+    "react-markdown": "^10.1.0",
+    "tsx": "^4.21.0"
   },
   "devDependencies": {
     "@replit/vite-plugin-cartographer": "catalog:",
@@ -42,7 +44,6 @@
     "react-dom": "catalog:",
     "tailwind-merge": "catalog:",
     "tailwindcss": "catalog:",
-    "tsx": "^4.21.0",
     "vite": "catalog:"
   }
 }
